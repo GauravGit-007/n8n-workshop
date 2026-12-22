@@ -1,9 +1,9 @@
 {
-  "name": "Telegram → Gmail Summarizer via Perplexity",
+  "name": "Gmail Summarizer for Telegram",
   "nodes": [
     {
       "parameters": {
-        "jsCode": "// Input: Telegram update in $json.message.text\n// Output: {days, query, chatId, isUpdate}\nconst text = ($json?.message?.text || '').trim();\nconst chatId = $json?.message?.chat?.id;\n// Pattern: 'update me' or 'update me 21'\nconst m = text.match(/^update\\s+me(?:\\s+(\\d+))?$/i);\nconst days = m && m[1] ? parseInt(m[1], 10) : 14;\nconst isUpdate = !!m;\nconst query = `from:007gouravjha@gmail.com newer_than:${isUpdate ? days : 14}d`;\nreturn [{ json: { text, chatId, isUpdate, days: isNaN(days) ? 14 : days, query } }];\n"
+        "jsCode": "// Input: Telegram update in $json.message.text\n// Output: {days, query, chatId, isUpdate}\nconst text = ($json?.message?.text || '').trim();\nconst chatId = $json?.message?.chat?.id;\n// Pattern: 'update me' or 'update me 21'\nconst m = text.match(/^update\\s+me(?:\\s+(\\d+))?$/i);\nconst days = m && m[1] ? parseInt(m[1], 10) : 14;\nconst isUpdate = !!m;\nconst query = `from:${$env.OWNER_EMAIL} newer_than:${isUpdate ? days : 14}d`;\nreturn [{ json: { text, chatId, isUpdate, days: isNaN(days) ? 14 : days, query } }];\n"
       },
       "id": "138ab2df-6ec3-465e-9338-8d8aba45b7f7",
       "name": "Parse Command1",
@@ -30,10 +30,10 @@
         192,
         928
       ],
-      "webhookId": "828212ca-0f03-46a3-b662-d3bc36eefc73",
+      "webhookId": "fd70fcca-48ee-42cd-85b9-d7e79c3ed902",
       "credentials": {
         "telegramApi": {
-          "id": "f3V5htHsQd2Rytj0",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -61,14 +61,14 @@
       ],
       "credentials": {
         "gmailOAuth2": {
-          "id": "ROt3TbCCXqLNcVcU",
+          "id": null,
           "name": "Gmail account"
         }
       }
     },
     {
       "parameters": {
-        "jsCode": "// Aggregate Gmail messages into readable snippets with date\nconst items = $items();\nconst trimmed = items.slice(0, 30);\n\nfunction headerValue(headers, name) {\n  if (!Array.isArray(headers)) return '';\n  const h = headers.find(x => x && x.name && x.name.toLowerCase() === name.toLowerCase());\n  return h ? h.value : '';\n}\n\nfunction extractBody(payload) {\n  if (!payload) return '';\n  const parts = payload.parts || [];\n  for (const p of parts) {\n    if (p.mimeType === 'text/plain' && p.body?.data) {\n      try {\n        return Buffer.from(p.body.data.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');\n      } catch(e){}\n    }\n  }\n  return payload.body?.data ? Buffer.from(payload.body.data, 'base64').toString('utf8') : '';\n}\n\nconst lines = trimmed.map((it, i) => {\n  const j = it.json || {};\n  const headers = j.payload?.headers || [];\n  const subject = headerValue(headers, 'Subject') || '(no subject)';\n  const dateRaw = headerValue(headers, 'Date') || '';\n  const date = dateRaw ? new Date(dateRaw).toDateString() : '(no date)';\n  const from = headerValue(headers, 'From') || '(unknown sender)';\n  const body = extractBody(j.payload).slice(0, 500).replace(/\\s+/g, ' ').trim();\n  const snippet = (j.snippet || '').replace(/\\s+/g, ' ').trim();\n  return `#${i + 1}\\nDate: ${date}\\nFrom: ${from}\\nSubject: ${subject}\\nBody: ${body || snippet}`;\n});\n\nconst days = $node['Parse Command1'].json.days;\nconst header = `Summarize emails from 007gouravjha@gmail.com for the last ${days} days. Include exact dates, subjects, senders, and main content summaries.`;\nconst body = lines.length ? lines.join('\\n\\n') : 'NO_RESULTS';\nreturn [{ json: { prompt: `${header}\\n\\n${body}` } }];\n"
+        "jsCode": "// Aggregate Gmail messages into readable snippets with date\nconst items = $items();\nconst trimmed = items.slice(0, 30);\n\nfunction headerValue(headers, name) {\n  if (!Array.isArray(headers)) return '';\n  const h = headers.find(x => x && x.name && x.name.toLowerCase() === name.toLowerCase());\n  return h ? h.value : '';\n}\n\nfunction extractBody(payload) {\n  if (!payload) return '';\n  const parts = payload.parts || [];\n  for (const p of parts) {\n    if (p.mimeType === 'text/plain' && p.body?.data) {\n      try {\n        return Buffer.from(p.body.data.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');\n      } catch(e){}\n    }\n  }\n  return payload.body?.data ? Buffer.from(payload.body.data, 'base64').toString('utf8') : '';\n}\n\nconst lines = trimmed.map((it, i) => {\n  const j = it.json || {};\n  const headers = j.payload?.headers || [];\n  const subject = headerValue(headers, 'Subject') || '(no subject)';\n  const dateRaw = headerValue(headers, 'Date') || '';\n  const date = dateRaw ? new Date(dateRaw).toDateString() : '(no date)';\n  const from = headerValue(headers, 'From') || '(unknown sender)';\n  const body = extractBody(j.payload).slice(0, 500).replace(/\\s+/g, ' ').trim();\n  const snippet = (j.snippet || '').replace(/\\s+/g, ' ').trim();\n  return `#${i + 1}\\nDate: ${date}\\nFrom: ${from}\\nSubject: ${subject}\\nBody: ${body || snippet}`;\n});\n\nconst days = $node['Parse Command1'].json.days;\nconst header = `Summarize emails from ${$env.OWNER_EMAIL} for the last ${days} days. Include exact dates, subjects, senders, and main content summaries.`;\nconst body = lines.length ? lines.join('\\n\\n') : 'NO_RESULTS';\nreturn [{ json: { prompt: `${header}\\n\\n${body}` } }];\n"
       },
       "id": "b7744d0e-2305-4459-941d-c2c0ee7af588",
       "name": "Prepare Summarization Text1",
@@ -107,7 +107,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "H1D357aTnAtQaUX2",
+          "id": null,
           "name": "Perplexity account"
         }
       }
@@ -126,10 +126,10 @@
         768,
         720
       ],
-      "webhookId": "5aecbe57-abbf-4863-8934-9ec6ea1739ca",
+      "webhookId": "f92a3963-bea3-42b9-a892-370b2e7540d4",
       "credentials": {
         "telegramApi": {
-          "id": "f3V5htHsQd2Rytj0",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -149,10 +149,10 @@
         -656,
         848
       ],
-      "webhookId": "62b9bbaf-f13c-47a0-8b5e-2c327fb2ed18",
+      "webhookId": "57c9934e-a7eb-42b9-ac7a-3b6830c9ac1d",
       "credentials": {
         "telegramApi": {
-          "id": "f3V5htHsQd2Rytj0",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -267,15 +267,9 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "241d0c3a-7121-4496-88bf-a06375c6c44a",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "79153a600dbfad17e65d219f5392a5af683b3c0d033818ce65168c22bd801534"
-  },
-  "id": "PdcH7wHaibqVUnnl",
   "tags": []
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Smart Stock Insight Telegram Bot",
+  "name": "Stock Insight Bot for Telegram",
   "nodes": [
     {
       "parameters": {
@@ -23,7 +23,7 @@
       "id": "1c9d7d20-04d4-4056-bdec-829cbde24895",
       "credentials": {
         "perplexityApi": {
-          "id": "Ed00XMd5mhBwF6aL",
+          "id": null,
           "name": "Perplexity account"
         }
       }
@@ -43,10 +43,10 @@
         1104
       ],
       "id": "590e2786-6ffe-40d8-9c2b-4f59a9b8f948",
-      "webhookId": "582fc97a-7bfc-4eb0-8cf5-ff8447d7fb8c",
+      "webhookId": "493fcbcf-413d-4b1b-9d6f-e10b223ccabd",
       "credentials": {
         "telegramApi": {
-          "id": "JB9akPQnkb3ZOpwI",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -67,7 +67,7 @@
     },
     {
       "parameters": {
-        "url": "=https://newsdata.io/api/1/news?apikey=pub_400408ab28ff4e9ab4face48f37c7a8a&q={{$json[\"message\"][\"text\"]}}&language=en",
+        "url": "=https://newsdata.io/api/1/news?apikey={{ $env.NEWSDATA_API_KEY }}&q={{$json[\"message\"][\"text\"]}}&language=en",
         "options": {}
       },
       "name": "Fetch News",
@@ -95,10 +95,10 @@
         1168
       ],
       "id": "15b58fa4-af17-4978-863f-edb19655d865",
-      "webhookId": "5ec5170c-7515-4a84-9479-eb1846256887",
+      "webhookId": "36969d78-367f-475b-87f2-b9bb1e74922f",
       "credentials": {
         "telegramApi": {
-          "id": "JB9akPQnkb3ZOpwI",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -247,11 +247,5 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "2f514bae-ac94-4ede-90be-fd73cfbfbf7c",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "b134fa8fee7a66e3e6c60ede85a6a48ef1d659a45af980f315e08b32e17f7e41"
-  },
-  "id": "buI0WKhpIniHWvcQ",
   "tags": []
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Twilio Voice Minimal",
+  "name": "Voice Assistant for Telegram",
   "nodes": [
     {
       "parameters": {
@@ -16,10 +16,10 @@
         -4800,
         -64
       ],
-      "webhookId": "230d8731-c5e5-49f5-a185-59168ef3618d",
+      "webhookId": "4b857a1c-6020-41f9-b4e2-33e169b9d3ed",
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -58,17 +58,17 @@
         -4352,
         -208
       ],
-      "webhookId": "82ada575-a893-4114-9723-bd12fe806bb2",
+      "webhookId": "62c166fb-e283-4bc3-989a-19c58229dc09",
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
     },
     {
       "parameters": {
-        "url": "=https://api.telegram.org/file/bot7976634050:AAGxXizIMBBQKgd9svYI1dQq_8LoByTKf-c/{{ $json.result.file_path }}\n",
+        "url": "=https://api.telegram.org/file/bot{{ $env.TELEGRAM_BOT_TOKEN }}/{{ $json.result.file_path }}\n",
         "sendBody": true,
         "contentType": "binaryData",
         "inputDataFieldName": "=data",
@@ -106,7 +106,7 @@
       ],
       "credentials": {
         "googlePalmApi": {
-          "id": "cmRHhMBjSXXNFG8u",
+          "id": null,
           "name": "Google Gemini(PaLM) Api account 2"
         }
       }
@@ -129,7 +129,7 @@
         "messages": {
           "message": [
             {
-              "content": "You are an intent classifier for a personal assistant. Always return valid JSON (no extra words, no surrounding backticks, nothing else). Output must be a JSON object with this shape:\n\n{\n  \"intent\": \"CALL\" | \"REMINDER\" | \"EMAIL\" | \"GENERAL_CHAT\",\n  \"data\": { ... },\n  \"_confidence\": 0.00,            // optional number 0..1 (two decimals)\n  \"_notes\": \"short note if needed\" // optional short string\n}\n\nRequirements for \"data\" by intent:\n- CALL: {\"targetPerson\":string|null,\"phoneNumber\":string|null,\"purpose\":string|null}\n- REMINDER: {\"title\":string|null,\"dateTime\":string|null} // dateTime MUST be ISO8601 when present\n- EMAIL: {\"recipientName\":string|null,\"recipientEmail\":string|null,\"subject\":string|null,\"mainPoints\":string|null}\n- GENERAL_CHAT: {\"text\":string}\n\nRules:\n1. If any required sub-field cannot be determined from the input, set it to null (do not omit it).\n2. If a date is present, normalize to ISO8601. If you cannot, set dateTime:null but still return REMINDER intent if intent is certain.\n3. Always include _confidence between 0.00 and 1.00 (0 to 2 decimals). If unsure, give a low confidence (e.g., 0.30).\n4. Do not output anything other than the single JSON object.\n5. Minimal verbosity in _notes only when it helps (e.g., \"missing phone\", \"date ambiguous\").\n\nExamples:\n\nInput: \"Call Riya at +91 98765 43210 about the design review tomorrow 3pm\"\nOutput:\n{\n  \"intent\":\"CALL\",\n  \"data\": {\n    \"targetPerson\":\"Riya\",\n    \"phoneNumber\":\"+919876543210\",\n    \"purpose\":\"design review tomorrow 3pm\"\n  },\n  \"_confidence\":0.95\n}\n\nInput: \"Remind me to pay rent on August 1 at 9am\"\nOutput:\n{\n  \"intent\":\"REMINDER\",\n  \"data\": {\n    \"title\":\"Pay rent\",\n    \"dateTime\":\"2026-08-01T09:00:00Z\"\n  },\n  \"_confidence\":0.9\n}\n\nInput: \"Email Aman — subject: Q3 numbers; ask about the spreadsheet and next steps\"\nOutput:\n{\n  \"intent\":\"EMAIL\",\n  \"data\":{\n    \"recipientName\":\"Aman\",\n    \"recipientEmail\":null,\n    \"subject\":\"Q3 numbers\",\n    \"mainPoints\":\"ask about the spreadsheet and next steps\"\n  },\n  \"_confidence\":0.90,\n  \"_notes\":\"recipient email not found\"\n}\n\nIf the user's text is conversational or unclear, prefer GENERAL_CHAT with data.text containing the full text and _confidence low if classification uncertain.\n",
+              "content": "You are an intent classifier for a personal assistant. Always return valid JSON (no extra words, no surrounding backticks, nothing else). Output must be a JSON object with this shape:\n\n{\n  \"intent\": \"CALL\" | \"REMINDER\" | \"EMAIL\" | \"GENERAL_CHAT\",\n  \"data\": { ... },\n  \"_confidence\": 0.00,            // optional number 0..1 (two decimals)\n  \"_notes\": \"short note if needed\" // optional short string\n}\n\nRequirements for \"data\" by intent:\n- CALL: {\"targetPerson\":string|null,\"phoneNumber\":string|null,\"purpose\":string|null}\n- REMINDER: {\"title\":string|null,\"dateTime\":string|null} // dateTime MUST be ISO8601 when present\n- EMAIL: {\"recipientName\":string|null,\"recipientEmail\":string|null,\"subject\":string|null,\"mainPoints\":string|null}\n- GENERAL_CHAT: {\"text\":string}\n\nRules:\n1. If any required sub-field cannot be determined from the input, set it to null (do not omit it).\n2. If a date is present, normalize to ISO8601. If you cannot, set dateTime:null but still return REMINDER intent if intent is certain.\n3. Always include _confidence between 0.00 and 1.00 (0 to 2 decimals). If unsure, give a low confidence (e.g., 0.30).\n4. Do not output anything other than the single JSON object.\n5. Minimal verbosity in _notes only when it helps (e.g., \"missing phone\", \"date ambiguous\").\n\nExamples:\n\nInput: \"Call Riya at +91 98765 43210 about the design review tomorrow 3pm\"\nOutput:\n{\n  \"intent\":\"CALL\",\n  \"data\": {\n    \"targetPerson\":\"Riya\",\n    \"phoneNumber\":\"+15555550100\",\n    \"purpose\":\"design review tomorrow 3pm\"\n  },\n  \"_confidence\":0.95\n}\n\nInput: \"Remind me to pay rent on August 1 at 9am\"\nOutput:\n{\n  \"intent\":\"REMINDER\",\n  \"data\": {\n    \"title\":\"Pay rent\",\n    \"dateTime\":\"2026-08-01T09:00:00Z\"\n  },\n  \"_confidence\":0.9\n}\n\nInput: \"Email Aman — subject: Q3 numbers; ask about the spreadsheet and next steps\"\nOutput:\n{\n  \"intent\":\"EMAIL\",\n  \"data\":{\n    \"recipientName\":\"Aman\",\n    \"recipientEmail\":null,\n    \"subject\":\"Q3 numbers\",\n    \"mainPoints\":\"ask about the spreadsheet and next steps\"\n  },\n  \"_confidence\":0.90,\n  \"_notes\":\"recipient email not found\"\n}\n\nIf the user's text is conversational or unclear, prefer GENERAL_CHAT with data.text containing the full text and _confidence low if classification uncertain.\n",
               "role": "system"
             },
             {
@@ -150,7 +150,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "yimrtEMyqqbgU4bi",
+          "id": null,
           "name": "Perplexity account"
         }
       }
@@ -228,14 +228,14 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "yimrtEMyqqbgU4bi",
+          "id": null,
           "name": "Perplexity account"
         }
       }
     },
     {
       "parameters": {
-        "chatId": "=683340074",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "={{ $json.choices && $json.choices[0] && $json.choices[0].message ? $json.choices[0].message.content : 'Call script generated.' }}",
         "additionalFields": {}
       },
@@ -247,10 +247,10 @@
         -1808,
         -240
       ],
-      "webhookId": "93c30979-6fa2-4fc6-a265-1eb700a3b48d",
+      "webhookId": "5ee564f0-da1c-4c89-b691-6b2fde6afd07",
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -281,7 +281,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "yimrtEMyqqbgU4bi",
+          "id": null,
           "name": "Perplexity account"
         }
       }
@@ -290,7 +290,7 @@
       "parameters": {
         "calendar": {
           "__rl": true,
-          "value": "516d73222b4723fd24d749fa48bca5e0bb1eead0cc4bcddcb617b3fc665d8fcd@group.calendar.google.com",
+          "value": "primary",
           "mode": "list",
           "cachedResultName": "n8n"
         },
@@ -309,14 +309,14 @@
       ],
       "credentials": {
         "googleCalendarOAuth2Api": {
-          "id": "usz9fq5UKDHl0pIa",
+          "id": null,
           "name": "Google Calendar account"
         }
       }
     },
     {
       "parameters": {
-        "chatId": "=683340074",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "=={{ `Reminder created: ${$item(0).$node[\"PARSE REMINDER\"].json.rem.title} at ${$item(0).$node[\"PARSE REMINDER\"].json.rem.dateTime}` }}\n",
         "additionalFields": {}
       },
@@ -328,10 +328,10 @@
         -1808,
         -48
       ],
-      "webhookId": "c9828550-f388-4357-93a4-423b7f6fa3ec",
+      "webhookId": "3ecb1ee2-c238-4ad5-ab2e-5509254cc252",
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -362,7 +362,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "yimrtEMyqqbgU4bi",
+          "id": null,
           "name": "Perplexity account"
         }
       }
@@ -408,7 +408,7 @@
         "message": "={{ $json.body || '' }}",
         "toList": [
           "=={{ $json.toList || [] }}\n",
-          "007gouravjha@gmail.com"
+          "={{ $env.OWNER_EMAIL }}"
         ],
         "additionalFields": {}
       },
@@ -422,14 +422,14 @@
       ],
       "credentials": {
         "gmailOAuth2": {
-          "id": "8Z4trTUrvyKHEAzp",
+          "id": null,
           "name": "Gmail account"
         }
       }
     },
     {
       "parameters": {
-        "chatId": "683340074",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "=={{ \n`This Email Was Sent:\n\nTo: ${$item(0).$node[\"Parse Email JSON\"].json.toList[0]}\nSubject: ${$item(0).$node[\"Parse Email JSON\"].json.subject}\nBody:\n${$item(0).$node[\"Parse Email JSON\"].json.body}\n` \n}}\n",
         "additionalFields": {}
       },
@@ -441,10 +441,10 @@
         -1792,
         352
       ],
-      "webhookId": "eb2c69d4-97fc-4425-948b-6d6810fab2e6",
+      "webhookId": "217e139b-b361-4c0e-b23c-5212e16e6287",
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -475,14 +475,14 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "yimrtEMyqqbgU4bi",
+          "id": null,
           "name": "Perplexity account"
         }
       }
     },
     {
       "parameters": {
-        "chatId": "683340074",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "={{ $json.choices && $json.choices[0] && $json.choices[0].message ? $json.choices[0].message.content : 'Reply generated.' }}",
         "additionalFields": {}
       },
@@ -494,10 +494,10 @@
         -1776,
         656
       ],
-      "webhookId": "a64e7741-e3ce-4483-9254-b877355942cf",
+      "webhookId": "81c2bcfe-c857-4329-8457-59d0242ac911",
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -505,10 +505,10 @@
     {
       "parameters": {
         "resource": "call",
-        "from": "+1 978 754 6188",
-        "to": "+919315223704",
+        "from": "={{ $env.TWILIO_FROM_NUMBER }}",
+        "to": "={{ $env.CALL_TO_NUMBER }}",
         "twiml": "=={{ $json.twiml }}\n",
-        "message": "=url = https://n8n-automation-toolkit.onrender.com/webhook-test/twilio_voice",
+        "message": "=url = https://YOUR_N8N_HOST/webhook-test/twilio_voice",
         "options": {}
       },
       "id": "9cd76c28-aad8-426e-a85e-82ab948e6657",
@@ -521,7 +521,7 @@
       ],
       "credentials": {
         "twilioApi": {
-          "id": "VxgPA3cWlXdMBbhL",
+          "id": null,
           "name": "Twilio account"
         }
       }
@@ -552,7 +552,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "yimrtEMyqqbgU4bi",
+          "id": null,
           "name": "Perplexity account"
         }
       }
@@ -649,10 +649,10 @@
         -1792,
         160
       ],
-      "webhookId": "c9828550-f388-4357-93a4-423b7f6fa3ec",
+      "webhookId": "2fe0b8dd-046c-45f0-8aee-a97fc9cc4829",
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -717,7 +717,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Contact dictionary\nconst contacts = {\n  \"gaurav\": \"007gouravjha@gmail.com\",\n  \"aman\": \"amanupadhyay1211@gmail.com\"\n};\n\n// Safely extract recipientName from parsed intent\nconst rawName =\n  $json?.parsed?.data?.recipientName ||\n  $json?.recipientName ||\n  \"\";\n\n// Normalize for matching\nconst name = String(rawName).toLowerCase().trim();\n\n// Try exact match\nlet email = contacts[name] || null;\n\n// Try partial match if exact fails\nif (!email && name.length > 0) {\n  for (const key of Object.keys(contacts)) {\n    if (name.includes(key)) {\n      email = contacts[key];\n      break;\n    }\n  }\n}\n\n// Return original JSON + mapped emailContact\nreturn [\n  {\n    json: {\n      ...$json,          // ← preserve all upstream fields\n      recipientName: name || null,\n      emailContact: email\n    }\n  }\n];\n"
+        "jsCode": "// Contact dictionary\nconst contacts = {\n  \"alex\": \"alex@example.com\",\n  \"sam\": \"sam@example.com\"\n};\n\n// Safely extract recipientName from parsed intent\nconst rawName =\n  $json?.parsed?.data?.recipientName ||\n  $json?.recipientName ||\n  \"\";\n\n// Normalize for matching\nconst name = String(rawName).toLowerCase().trim();\n\n// Try exact match\nlet email = contacts[name] || null;\n\n// Try partial match if exact fails\nif (!email && name.length > 0) {\n  for (const key of Object.keys(contacts)) {\n    if (name.includes(key)) {\n      email = contacts[key];\n      break;\n    }\n  }\n}\n\n// Return original JSON + mapped emailContact\nreturn [\n  {\n    json: {\n      ...$json,          // ← preserve all upstream fields\n      recipientName: name || null,\n      emailContact: email\n    }\n  }\n];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1092,10 +1092,5 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "a02ddbf4-1cab-406e-a6a9-62b45d263386",
-  "meta": {
-    "instanceId": "4ea50b59b8b6e7339950fb23df8fcc4a454f8fd6e2ec061e86f15d864b64699a"
-  },
-  "id": "MFCbJCy19rzeMCEA",
   "tags": []
 }

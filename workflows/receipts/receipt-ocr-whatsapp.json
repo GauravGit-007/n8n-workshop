@@ -1,27 +1,50 @@
 {
-  "name": "Telegram Receipt Processing - Drive OCR + Perplexity (Fixed)",
+  "name": "Receipt OCR for WhatsApp",
   "nodes": [
     {
       "parameters": {
         "updates": [
-          "message",
-          "*"
+          "messages"
         ],
-        "additionalFields": {}
+        "options": {}
       },
-      "id": "2971ef62-0e40-4eb6-84f8-35401678d153",
-      "name": "Telegram Trigger",
-      "type": "n8n-nodes-base.telegramTrigger",
+      "type": "n8n-nodes-base.whatsAppTrigger",
       "typeVersion": 1,
       "position": [
-        48,
-        96
+        -2816,
+        208
       ],
-      "webhookId": "telegram-receipt-bot",
+      "id": "1edca117-fc9d-4de5-83a2-e7ad8825e128",
+      "name": "WhatsApp Trigger",
+      "webhookId": "eb01820a-c1ef-461c-9038-9a28d0d3c9dc",
       "credentials": {
-        "telegramApi": {
-          "id": "14aaly6tBCKCvc3I",
-          "name": "Telegram account"
+        "whatsAppTriggerApi": {
+          "id": null,
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "recipientPhoneNumber": "={{ $json.messages[0].from }}",
+        "textBody": "Not An Image of a bill",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -2384,
+        464
+      ],
+      "id": "ef822ae9-23b9-4572-9ac9-ef2bc63c0188",
+      "name": "Send message",
+      "webhookId": "9e2a4bb3-2d6c-4918-9847-b304e6ec1d94",
+      "credentials": {
+        "whatsAppApi": {
+          "id": null,
+          "name": "WhatsApp account"
         }
       }
     },
@@ -30,74 +53,19 @@
         "conditions": {
           "boolean": [
             {
-              "value1": "={{ $json.message.photo !== undefined || ($json.message.document !== undefined && $json.message.document.mime_type && $json.message.document.mime_type.startsWith('image/')) }}",
-              "value2": true
+              "value1": "={{ $json.messages[0].image.mime_type }}",
+              "value2": "=image/jpeg"
             }
           ]
         }
       },
-      "id": "a9ad1768-09b4-4429-aba5-536003acfbbd",
+      "id": "62bca12a-1a4f-4f93-8d4c-0136712a7fbb",
       "name": "Filter Only Images",
       "type": "n8n-nodes-base.if",
       "typeVersion": 1,
       "position": [
-        272,
-        96
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// Get the telegram message object\nconst m = $json.message;\n\nif (!m) {\n  return [{ json: { error: \"No message object found\" }}];\n}\n\nlet fileId = null;\nlet fileType = null;\n\n// Photo case (Telegram sends array of photo sizes)\nif (m.photo && Array.isArray(m.photo) && m.photo.length > 0) {\n  fileId = m.photo[m.photo.length - 1].file_id;\n  fileType = \"photo\";\n}\n\n// Document case (image sent as a file)\nif (!fileId && m.document && m.document.mime_type && m.document.mime_type.startsWith(\"image/\")) {\n  fileId = m.document.file_id;\n  fileType = \"document\";\n}\n\nif (!fileId) {\n  // Force workflow into the \"Error - Not an Image\" branch\n  return [{\n    json: {\n      isImage: false,\n      chatId: m.chat?.id,\n      messageId: m.message_id\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    isImage: true,\n    fileId,\n    fileType,\n    chatId: m.chat?.id,\n    userId: m.from?.id,\n    userName: m.from?.first_name || m.from?.username || \"User\",\n    messageId: m.message_id,\n    timestamp: m.date,\n    caption: m.caption || \"\"\n  }\n}];\n"
-      },
-      "id": "7586ff53-2cb4-443b-87df-e1cbaaa899ca",
-      "name": "Extract File Info",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        496,
-        96
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "fileId": "={{ $json.fileId }}",
-        "additionalFields": {}
-      },
-      "id": "cf6fc392-afe1-4cb5-acee-7ab1b48c25d2",
-      "name": "Get Telegram File Path",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
-      "position": [
-        704,
-        96
-      ],
-      "webhookId": "7ae4d28b-843c-4d4a-b3a2-1c5f590e571b",
-      "credentials": {
-        "telegramApi": {
-          "id": "14aaly6tBCKCvc3I",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "url": "=https://api.telegram.org/file/bot8334053848:AAEWDv8_dS_Moa2e8m-p8xualPF54mQ1cSw/{{ $json.result.file_path }}\n",
-        "options": {
-          "response": {
-            "response": {
-              "responseFormat": "file"
-            }
-          }
-        }
-      },
-      "id": "66d05e69-bd58-419a-a9dc-0dcf9b628234",
-      "name": "Download Image",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        928,
-        96
+        -2608,
+        208
       ]
     },
     {
@@ -110,22 +78,22 @@
         },
         "folderId": {
           "__rl": false,
-          "value": "1btgJJTa_rvpVTKtDw34iZdIBnlOnibjT",
+          "value": "YOUR_DRIVE_FOLDER_ID",
           "mode": "list"
         },
         "options": {}
       },
-      "id": "98cd2574-5941-4abe-ace7-892ba68c3252",
+      "id": "ab5f25a1-2ccb-49d6-85c1-6d5d793fdddb",
       "name": "Upload to Google Drive",
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        1152,
-        96
+        -1744,
+        208
       ],
       "credentials": {
         "googleDriveOAuth2Api": {
-          "id": "LJkaixsM9zE0jGz7",
+          "id": null,
           "name": "Google Drive account"
         }
       }
@@ -134,13 +102,13 @@
       "parameters": {
         "jsCode": "// Safely extract parsed OCR text\nlet parsed = \"\";\n\ntry {\n  parsed = $json.ParsedResults[0].ParsedText || \"\";\n} catch (e) {\n  parsed = \"\";\n}\n\nreturn [\n  {\n    json: {\n      ocr_text: parsed.trim()\n    }\n  }\n];\n"
       },
-      "id": "5d85860b-592c-4cb2-897c-f1deafe337a1",
+      "id": "3b89059d-a3eb-442d-bfa2-d0b823f3f274",
       "name": "Prepare OCR Text",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1808,
-        96
+        -1280,
+        208
       ]
     },
     {
@@ -159,17 +127,17 @@
         "options": {},
         "requestOptions": {}
       },
-      "id": "be94001c-46f3-49cb-855e-f069adb47958",
+      "id": "c477b59f-fab9-4879-b2a0-44b10be1d31c",
       "name": "Perplexity - Extract Structured Data",
       "type": "n8n-nodes-base.perplexity",
       "typeVersion": 1,
       "position": [
-        2048,
-        96
+        -1072,
+        208
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "0INNpznA4vsbh3c5",
+          "id": null,
           "name": "Perplexity account"
         }
       }
@@ -178,13 +146,13 @@
       "parameters": {
         "jsCode": "// --- Parse Perplexity structured JSON ---\nlet data = {};\n\ntry {\n  const raw = $json.choices?.[0]?.message?.content;\n  if (raw) {\n    data = JSON.parse(raw);\n  }\n} catch (e) {\n  data = {};\n}\n\n// --- Create standardized output ---\nconst cleaned = {\n  store_name: data.store_name || \"Unknown\",\n  total_amount: Number(data.total_amount || 0),\n  currency: data.currency || \"UNKNOWN\",\n  date: data.date || \"\",\n  category: data.category || \"other\",\n  items: Array.isArray(data.items) ? data.items.join(\", \") : \"\",\n  payment_method: data.payment_method || \"unknown\",\n  tax_amount: Number(data.tax_amount || 0),\n  notes: data.notes || \"\"\n};\n\nreturn [{ json: cleaned }];"
       },
-      "id": "3c62d6cb-65af-43c1-b728-44c6b6f9fe02",
+      "id": "e281c45b-8cdc-447b-9bd5-5d459ba27556",
       "name": "Clean & Standardize Data",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2256,
-        96
+        -864,
+        208
       ]
     },
     {
@@ -192,17 +160,17 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1ML8lFZOdPbEMiO04YyON6y9517tD7DMGUFAhMEGqPx4",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
           "cachedResultName": "Reciepts_analyzed_Data",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ML8lFZOdPbEMiO04YyON6y9517tD7DMGUFAhMEGqPx4/edit?usp=drivesdk"
+          "cachedResultUrl": ""
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ML8lFZOdPbEMiO04YyON6y9517tD7DMGUFAhMEGqPx4/edit#gid=0"
+          "cachedResultUrl": ""
         },
         "columns": {
           "mappingMode": "autoMapInputData",
@@ -305,17 +273,17 @@
         },
         "options": {}
       },
-      "id": "e48a545f-0620-4472-805c-b06886c1e67a",
+      "id": "5c637af2-2fc1-4e57-b688-a448afb6adf6",
       "name": "Append to Google Sheets",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.4,
       "position": [
-        2464,
-        96
+        -656,
+        208
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "Oinxr6MTT45KWs1S",
+          "id": null,
           "name": "Google Sheets account"
         }
       }
@@ -325,11 +293,11 @@
         "messages": {
           "message": [
             {
-              "content": "You are a concise assistant that writes Telegram-friendly confirmation messages. Output plain text only (no JSON). Keep it 2-4 short sentences and include the receipt link at the end.",
+              "content": "You generate clear, friendly WhatsApp confirmation messages for processed receipts.\nWrite in plain text only.\nDo not use markdown, emojis, or bullet symbols.\nKeep it concise but informative.\n",
               "role": "system"
             },
             {
-              "content": "Hi! Your purchase at SHOP'S NAME for 32.1 USD on 2020-12-11\n(shopping: Lorem ipsum, Dolor sit amet, …) is confirmed.\n\nView your receipt:\n<receipt-link>\n"
+              "content": "=Using the receipt data below, write a clear WhatsApp message confirming that the receipt was processed.\n\nInclude:\n- Store name\n- Date (if available)\n- Total amount with currency\n- Category\n- Payment method\n- Tax amount (if > 0)\n- A short list of items (if available)\n\nReceipt data:\nStore: {{ $json.store_name }}\nDate: {{ $json.date || \"unknown\" }}\nTotal: {{ $json.total_amount }} {{ $json.currency }}\nCategory: {{ $json.category }}\nItems: {{ $json.items || \"not listed\" }}\nPayment method: {{ $json.payment_method }}\nTax: {{ $json.tax_amount }}\n\nEnd with a short confirmation line saying the data has been saved.\n"
             }
           ]
         },
@@ -339,72 +307,15 @@
       "type": "n8n-nodes-base.perplexity",
       "typeVersion": 1,
       "position": [
-        2704,
-        96
+        -432,
+        208
       ],
-      "id": "f93f5bdf-45be-4277-86c4-d5d5ab1b2e48",
+      "id": "5e336166-d57d-4560-8389-ccec1e14eb01",
       "name": "Generate summary",
       "credentials": {
         "perplexityApi": {
-          "id": "0INNpznA4vsbh3c5",
+          "id": null,
           "name": "Perplexity account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "jsCode": "const items = $input.all();\n\nreturn items.map(i => {\n  const text = i.json.choices?.[0]?.message?.content || \"\";\n\n  return {\n    json: {\n      text\n    }\n  };\n});\n"
-      },
-      "id": "1c9482fa-96e2-4f1c-9059-2dcd74043a1d",
-      "name": "Prepare Telegram Reply",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2912,
-        96
-      ]
-    },
-    {
-      "parameters": {
-        "chatId": "683340074",
-        "text": "={{ $json.text }}\n",
-        "additionalFields": {}
-      },
-      "id": "2d6b80ec-fd60-4a60-8dfb-d291ed7861a3",
-      "name": "Send Telegram Reply",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
-      "position": [
-        3136,
-        96
-      ],
-      "webhookId": "7370405c-9d3c-4d40-abb5-a8d8afa564b5",
-      "credentials": {
-        "telegramApi": {
-          "id": "14aaly6tBCKCvc3I",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $('Extract File Info').item.json.chatId }}",
-        "text": "❌ I can only process image receipts. Please send a photo or image document.",
-        "additionalFields": {}
-      },
-      "id": "9b7abb9e-6168-4083-a694-0f3c8d0893c9",
-      "name": "Error - Not an Image",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
-      "position": [
-        496,
-        272
-      ],
-      "webhookId": "a27a9900-2e56-4426-9eb7-72d60c2cfeb6",
-      "credentials": {
-        "telegramApi": {
-          "id": "14aaly6tBCKCvc3I",
-          "name": "Telegram account"
         }
       }
     },
@@ -418,7 +329,7 @@
           "parameters": [
             {
               "name": "apikey",
-              "value": "K85191174988957"
+              "value": "={{ $env.OCR_SPACE_API_KEY }}"
             },
             {
               "name": "language",
@@ -451,16 +362,113 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        1616,
-        96
+        -1536,
+        208
       ],
-      "id": "9aea0b5f-0562-47be-9d45-80abc0c9a25f",
+      "id": "6426b770-a806-4633-b636-ee7adea9ae24",
       "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').item.json.messages[0].from }}",
+        "textBody": "={{ $json.choices[0].message.content }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -192,
+        224
+      ],
+      "id": "33941212-faeb-4ffc-bc50-e530aa774437",
+      "name": "send whatsapp reply",
+      "webhookId": "2a7c600f-dfd0-4000-ac1c-eb393d8eec25",
+      "credentials": {
+        "whatsAppApi": {
+          "id": null,
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6029ae9f-cc24-45f7-9622-701835f01077",
+              "name": "sender",
+              "value": "={{ $json.messages[0].from }}",
+              "type": "string"
+            },
+            {
+              "id": "d84d9ae2-6cd0-41fe-bd52-a38ac9054849",
+              "name": "media_id",
+              "value": "={{ $json.messages[0].image.id || $json.messages[0].document.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2368,
+        192
+      ],
+      "id": "3278c5ae-4a60-4cef-85ff-cfcc1081888e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.media_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpBearerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2192,
+        192
+      ],
+      "id": "3cee9c5a-6f32-4597-9a00-dffb910ec7ef",
+      "name": "HTTP Request1",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": null,
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpBearerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2000,
+        192
+      ],
+      "id": "930e254e-4a9b-4c6d-a241-57ecae84b023",
+      "name": "HTTP Request2",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": null,
+          "name": "Bearer Auth account"
+        }
+      }
     }
   ],
   "pinData": {},
   "connections": {
-    "Telegram Trigger": {
+    "WhatsApp Trigger": {
       "main": [
         [
           {
@@ -471,51 +479,23 @@
         ]
       ]
     },
+    "Send message": {
+      "main": [
+        []
+      ]
+    },
     "Filter Only Images": {
       "main": [
         [
           {
-            "node": "Extract File Info",
+            "node": "Edit Fields",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Error - Not an Image",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Extract File Info": {
-      "main": [
-        [
-          {
-            "node": "Get Telegram File Path",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Telegram File Path": {
-      "main": [
-        [
-          {
-            "node": "Download Image",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Download Image": {
-      "main": [
-        [
-          {
-            "node": "Upload to Google Drive",
+            "node": "Send message",
             "type": "main",
             "index": 0
           }
@@ -581,18 +561,7 @@
       "main": [
         [
           {
-            "node": "Prepare Telegram Reply",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Prepare Telegram Reply": {
-      "main": [
-        [
-          {
-            "node": "Send Telegram Reply",
+            "node": "send whatsapp reply",
             "type": "main",
             "index": 0
           }
@@ -609,16 +578,44 @@
           }
         ]
       ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Upload to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "2fb88c4a-4887-49c5-a79a-9ed42ca8a3db",
-  "meta": {
-    "instanceId": "d2cc5dbb0318d72d9ba1c6b1f7b6d6010045e9749515aca31b4f55e89349d3cc"
-  },
-  "id": "OaemQhE7vzA2LHgS",
   "tags": []
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Gmail AI Assistant V1 - Fixed",
+  "name": "Gmail Triage Assistant",
   "nodes": [
     {
       "parameters": {
@@ -22,7 +22,7 @@
       ],
       "credentials": {
         "gmailOAuth2": {
-          "id": "YvGyr1IoX7A8yTdy",
+          "id": null,
           "name": "Gmail account"
         }
       }
@@ -79,7 +79,7 @@
       "name": "Message a model",
       "credentials": {
         "perplexityApi": {
-          "id": "RlnvB9Nz3mMB0H0l",
+          "id": null,
           "name": "Perplexity account"
         }
       }
@@ -138,7 +138,7 @@
     },
     {
       "parameters": {
-        "chatId": "683340074",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "=HIGH Priority Email\n\nFrom: {{$json.from}}\nSubject: {{$json.subject}}\nIntent: {{$json.intent}}\n\nSnippet:\n{{$json.snippet}}\n\nDraft Reply:\n{{$json.draft_reply}}",
         "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
@@ -179,17 +179,17 @@
         -432,
         -608
       ],
-      "webhookId": "7753021d-c8c9-45df-90d8-06dc7ce28d3d",
+      "webhookId": "2c448882-d09e-4c64-802d-5ce89ce42121",
       "credentials": {
         "telegramApi": {
-          "id": "59UCi4skYXxH83SS",
+          "id": null,
           "name": "Telegram account"
         }
       }
     },
     {
       "parameters": {
-        "chatId": "683340074",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "=MEDIUM Priority Email\n\nFrom: {{$json.from}}\nSubject: {{$json.subject}}\nIntent: {{$json.intent}}\n\nSnippet:\n{{$json.snippet}}\n\nDraft Reply:\n{{$json.draft_reply}}",
         "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
@@ -230,10 +230,10 @@
         -432,
         -448
       ],
-      "webhookId": "telegram-medium-webhook",
+      "webhookId": "8eee6389-c651-4180-b1eb-a26161c0ba71",
       "credentials": {
         "telegramApi": {
-          "id": "59UCi4skYXxH83SS",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -253,10 +253,10 @@
         -2096,
         -48
       ],
-      "webhookId": "24e1ad90-b02b-4937-b499-643d1eea3c6c",
+      "webhookId": "af9a5cef-7e48-412e-9484-3bab176751d7",
       "credentials": {
         "telegramApi": {
-          "id": "59UCi4skYXxH83SS",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -336,7 +336,7 @@
       ],
       "credentials": {
         "gmailOAuth2": {
-          "id": "YvGyr1IoX7A8yTdy",
+          "id": null,
           "name": "Gmail account"
         }
       }
@@ -356,7 +356,7 @@
     },
     {
       "parameters": {
-        "chatId": "683340074",
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
         "text": "Please send your edited reply:",
         "additionalFields": {}
       },
@@ -368,10 +368,10 @@
         -1152,
         48
       ],
-      "webhookId": "5261d2dd-077e-4bad-9527-0fa1c7d03324",
+      "webhookId": "a3478670-0f17-4b60-921d-b130bacf6cd6",
       "credentials": {
         "telegramApi": {
-          "id": "59UCi4skYXxH83SS",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -391,10 +391,10 @@
         -2096,
         208
       ],
-      "webhookId": "cfaf4180-50eb-4877-9a45-62cc7a25a553",
+      "webhookId": "35500f28-b317-4342-81be-6d8380f532a8",
       "credentials": {
         "telegramApi": {
-          "id": "59UCi4skYXxH83SS",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -432,7 +432,7 @@
       ],
       "credentials": {
         "gmailOAuth2": {
-          "id": "YvGyr1IoX7A8yTdy",
+          "id": null,
           "name": "Gmail account"
         }
       }
@@ -638,10 +638,5 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "2250dc5b-0c84-4c5e-9179-f15c8eabef5b",
-  "meta": {
-    "instanceId": "303420a22a3fcf7f84f9337539aa8148960b09bfe9bd5c6e2e80be8e7f0f0e35"
-  },
-  "id": "VIOCPlOLrHXTho41",
   "tags": []
 }

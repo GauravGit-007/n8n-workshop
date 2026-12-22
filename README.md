@@ -1,119 +1,64 @@
-# ⚙️ n8n-workshop
+# n8n Workshop
 
-Production-ready n8n workflows and Node.js scripts for building, shaping, and maintaining automation pipelines.
+Eight [n8n](https://n8n.io) workflows for everyday jobs: a personal assistant you can talk to, an inbox that sorts itself, receipts that file themselves, and a stock lookup bot. Import one, connect your accounts and run it.
 
-This repository contains workflows I’ve experimented with, tested in real scenarios, refined, and reused.  
-Everything here exists because it solved an actual problem, not because it looked cool in a demo.
+## Workflows
 
-All workflows are provided as **JSON files**, ready to import directly into the **Annoten UI**.
+### Assistants
 
----
+| Workflow | What it does | Uses |
+| --- | --- | --- |
+| [Voice Assistant for Telegram](workflows/assistants/voice-assistant-telegram.json) | Send a voice note or text. It works out whether you want a call, a reminder, an email or a chat, then does it. | Telegram, Gemini, Perplexity, Twilio, Google Calendar, Gmail |
+| [Voice Assistant with Gemini](workflows/assistants/voice-assistant-gemini.json) | The same idea with a simpler call step. | Telegram, Gemini, Perplexity, Twilio, Google Calendar, Gmail |
+| [AI Assistant over HTTP](workflows/assistants/ai-assistant-http.json) | The same idea with plain HTTP calls to Perplexity, and email over SMTP. | Telegram, Gemini, Perplexity, Twilio, Google Calendar, SMTP |
 
-## 🧠 What This Repo Is
+### Email
 
-- A working forge for automation-first systems  
-- Built using **n8n, Node.js, and AI services**  
-- Focused on **personal productivity, decision support, and workflow automation**  
-- Practical, opinionated, and meant to be reused  
+| Workflow | What it does | Uses |
+| --- | --- | --- |
+| [Gmail Triage Assistant](workflows/email/gmail-triage-assistant.json) | Rates new email by importance, alerts you on Telegram and drafts a reply you can send or edit. | Gmail, Perplexity, Telegram |
+| [Gmail Summarizer for Telegram](workflows/email/gmail-summarizer-telegram.json) | Send `update me 7` to get a summary of the last 7 days of email from one sender. | Telegram, Gmail, Perplexity |
 
-No tutorial scraps. No placeholder flows.
+### Receipts
 
----
+| Workflow | What it does | Uses |
+| --- | --- | --- |
+| [Receipt OCR for Telegram](workflows/receipts/receipt-ocr-telegram.json) | Send a photo of a receipt. It is saved to Drive, read, added to a Google Sheet and summed up in a reply. | Telegram, OCR.space, Perplexity, Google Drive, Google Sheets |
+| [Receipt OCR for WhatsApp](workflows/receipts/receipt-ocr-whatsapp.json) | The same, over WhatsApp. | WhatsApp, OCR.space, Perplexity, Google Drive, Google Sheets |
 
-## 📦 Workflow Format & Usage
+### Finance
 
-- 📄 All workflows are stored as **JSON**
-- 🔁 Fully **import-ready in Annoten**
-- 🧪 Tested before being committed
-- 🧩 Designed to be modular and extensible
+| Workflow | What it does | Uses |
+| --- | --- | --- |
+| [Stock Insight Bot for Telegram](workflows/finance/stock-insight-bot.json) | Send a ticker. It combines a month of prices with recent news and replies with a short analysis. | Telegram, Yahoo Finance, NewsData.io, Perplexity |
 
-### Usage
-1. Open **Annoten UI**
-2. Import the required JSON workflow
-3. Configure credentials and environment variables
-4. Run, observe, iterate
+## Quick start
 
-That’s it. No rituals.
+1. Download a workflow file from the tables above.
+2. In n8n, create a workflow, open the **⋯** menu and choose **Import from File**.
+3. Open each node with a warning and pick your own credential.
+4. Set the variables the workflow needs. [docs/setup.md](docs/setup.md) lists them.
+5. Run it once by hand, then switch it on.
 
----
+## Project layout
 
-## 🚀 Featured Workflows
+```
+workflows/
+  assistants/   talk to it, it acts
+  email/        sort and summarize Gmail
+  receipts/     photo in, spreadsheet row out
+  finance/      stock lookups
+docs/setup.md   credentials and variables for each workflow
+scripts/        checks that run on every push
+.env.example    every variable, ready to copy
+```
 
-### 🤖 Personal AI Assistant (Core Workflow)
+## Adding a workflow
 
-A private, automation-driven AI assistant.
+1. Export it from n8n and save it in the matching folder, with a lowercase-and-dashes name.
+2. Replace keys, phone numbers, chat IDs and emails with `{{ $env.NAME }}`, and add new names to `.env.example`.
+3. Run `node scripts/check-workflows.js`. It checks that the file is valid and looks for keys and personal data. GitHub runs it on every push too.
 
-**Capabilities:**
-- ✉️ Writes and sends emails  
-- 📞 Makes calls via integrated services  
-- ❓ Answers contextual questions  
-- ⏰ Sets reminders and follow-ups  
-- 🗂️ Manages personal tasks and notes  
+## Author
 
-This workflow acts as the **central brain**. Other workflows plug into it cleanly.
-
----
-
-### 🧾 Bill Storage Automation
-
-Upload a bill photo. Stop thinking about it.
-
-**Flow:**
-1. 📸 Upload bill image  
-2. 🔍 OCR and data extraction  
-3. 📊 Structured storage into an Excel file  
-4. 🗃️ Easy retrieval for audits or analysis later  
-
-Built to eliminate manual bookkeeping entirely.
-
----
-
-### 📬 AI Gmail Manager
-
-Inbox control without inbox obsession.
-
-**Features:**
-- 🧠 AI-generated email summaries  
-- 🚦 Intent classification  
-  - High intent  
-  - Medium intent  
-  - Low / informational  
-- 🔔 Alerts for important emails  
-- ✍️ Drafts replies on your behalf (human-approved)  
-
-Designed to reduce noise, not create new ones.
-
----
-
-## 🧩 Additional Workflows
-
-- 🔗 API orchestration pipelines  
-- 🧠 LLM-powered decision flows  
-- 📂 Data normalization and enrichment  
-- 🛠️ Node.js utility scripts supporting workflows  
-
----
-
-## 🧪 Philosophy
-
-- Every workflow here was tested in isolation and in chains  
-- Failed experiments don’t stay  
-- Clarity, failure handling, and reuse matter more than cleverness  
-
-If it can’t survive real usage, it doesn’t belong here.
-
----
-
-## 🛠️ Tech Stack
-
-- **n8n** – workflow orchestration  
-- **Node.js** – custom logic and helpers  
-- **LLMs** – summarization, classification, reasoning  
-- **APIs** – Gmail, storage, messaging, calling services  
-
----
-
-## 📌 Status
-
-Actively evolving.  
-Workflows get refactored, not forgotten.
+Gaurav Jha · [GitHub](https://github.com/GauravGit-007) · [Portfolio](https://dev-portfolio-mu-taupe.vercel.app)

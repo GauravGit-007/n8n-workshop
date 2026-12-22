@@ -1,5 +1,5 @@
 {
-  "name": "AI Assistant (Fixed)",
+  "name": "Voice Assistant with Gemini",
   "nodes": [
     {
       "parameters": {
@@ -16,10 +16,10 @@
         -400,
         280
       ],
-      "webhookId": "58acc641-ba01-4524-8fa7-4e89d7520ccc",
+      "webhookId": "b8a59cc8-b9cf-4fcd-b2d6-9ecd5c506cbe",
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -60,7 +60,7 @@
       ],
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -104,7 +104,7 @@
       ],
       "credentials": {
         "googlePalmApi": {
-          "id": "5wRLglZt39yzzKhz",
+          "id": null,
           "name": "Google Gemini(PaLM) Api account"
         }
       }
@@ -112,16 +112,16 @@
     {
       "parameters": {
         "jsCode": "const items = $input.all();\nconst trigger = $('Telegram Trigger').first().json;\n\nlet text = '';\nlet chatId = trigger.message.chat.id;\n\n// Check if we have transcribed text from voice\nif (items[0].json.text) {\n  text = items[0].json.text;\n} \n// Otherwise get text message\nelse if (trigger.message && trigger.message.text) {\n  text = trigger.message.text;\n}\n\nreturn [{ json: { text, chatId } }];"
-        },
-        "id": "9b765217-85d5-4937-864c-7dfa7c77ab1c",
-        "name": "Normalize Text",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          700,
-          280
-        ]
       },
+      "id": "9b765217-85d5-4937-864c-7dfa7c77ab1c",
+      "name": "Normalize Text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        280
+      ]
+    },
     {
       "parameters": {
         "model": "llama-3.1-sonar-small-128k-online",
@@ -149,7 +149,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "perplexity_api",
+          "id": null,
           "name": "Perplexity API"
         }
       }
@@ -295,7 +295,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "perplexity_api",
+          "id": null,
           "name": "Perplexity API"
         }
       }
@@ -318,7 +318,7 @@
       ],
       "credentials": {
         "twilioApi": {
-          "id": "VxgPA3cWlXdMBbhL",
+          "id": null,
           "name": "Twilio account"
         }
       }
@@ -350,7 +350,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "perplexity_api",
+          "id": null,
           "name": "Perplexity API"
         }
       }
@@ -371,7 +371,7 @@
       ],
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -403,7 +403,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "perplexity_api",
+          "id": null,
           "name": "Perplexity API"
         }
       }
@@ -451,7 +451,7 @@
       ],
       "credentials": {
         "googleCalendarOAuth2Api": {
-          "id": "google_calendar",
+          "id": null,
           "name": "Google Calendar"
         }
       }
@@ -474,7 +474,7 @@
       ],
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -506,7 +506,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "perplexity_api",
+          "id": null,
           "name": "Perplexity API"
         }
       }
@@ -541,7 +541,7 @@
       ],
       "credentials": {
         "gmailOAuth2": {
-          "id": "gmail_oauth",
+          "id": null,
           "name": "Gmail OAuth2"
         }
       }
@@ -564,7 +564,7 @@
       ],
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -596,7 +596,7 @@
       ],
       "credentials": {
         "perplexityApi": {
-          "id": "perplexity_api",
+          "id": null,
           "name": "Perplexity API"
         }
       }
@@ -617,7 +617,7 @@
       ],
       "credentials": {
         "telegramApi": {
-          "id": "boyfGomCzAhBUtUn",
+          "id": null,
           "name": "Telegram account"
         }
       }
@@ -867,10 +867,5 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "fixed-version-1",
-  "meta": {
-    "instanceId": "4ea50b59b8b6e7339950fb23df8fcc4a454f8fd6e2ec061e86f15d864b64699a"
-  },
-  "id": "t8V7jIqvGRWeJfnG",
   "tags": []
 }

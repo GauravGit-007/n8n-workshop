@@ -1,19 +1,24 @@
 {
-  "name": "AI Assistant",
+  "name": "AI Assistant over HTTP",
   "nodes": [
     {
       "parameters": {
-        "updates": ["message"]
+        "updates": [
+          "message"
+        ]
       },
       "id": "telegram-trigger",
       "name": "Telegram Trigger",
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1,
-      "position": [240, 300],
-      "webhookId": "telegram-webhook",
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "3046e225-7fc9-4e08-b7f0-c4abb2911008",
       "credentials": {
         "telegramApi": {
-          "id": "telegram-creds",
+          "id": null,
           "name": "Telegram Bot"
         }
       }
@@ -34,7 +39,10 @@
       "name": "Check Message Type",
       "type": "n8n-nodes-base.if",
       "typeVersion": 1,
-      "position": [460, 300]
+      "position": [
+        460,
+        300
+      ]
     },
     {
       "parameters": {
@@ -45,10 +53,13 @@
       "name": "Download Audio from Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1,
-      "position": [680, 180],
+      "position": [
+        680,
+        180
+      ],
       "credentials": {
         "telegramApi": {
-          "id": "telegram-creds",
+          "id": null,
           "name": "Telegram Bot"
         }
       }
@@ -67,10 +78,13 @@
       "name": "Transcribe Audio (Gemini)",
       "type": "n8n-nodes-base.googleGemini",
       "typeVersion": 1,
-      "position": [900, 180],
+      "position": [
+        900,
+        180
+      ],
       "credentials": {
         "googleGeminiApi": {
-          "id": "gemini-creds",
+          "id": null,
           "name": "Google Gemini"
         }
       }
@@ -83,7 +97,10 @@
       "name": "Normalize Text",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1120, 300]
+      "position": [
+        1120,
+        300
+      ]
     },
     {
       "parameters": {
@@ -119,7 +136,10 @@
       "name": "Detect Intent (AI)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [1340, 300]
+      "position": [
+        1340,
+        300
+      ]
     },
     {
       "parameters": {
@@ -129,7 +149,10 @@
       "name": "Parse Intent",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1560, 300]
+      "position": [
+        1560,
+        300
+      ]
     },
     {
       "parameters": {
@@ -140,7 +163,10 @@
       "name": "Route by Intent",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3,
-      "position": [1780, 300]
+      "position": [
+        1780,
+        300
+      ]
     },
     {
       "parameters": {
@@ -176,12 +202,15 @@
       "name": "Call Script (AI)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [2000, 100]
+      "position": [
+        2000,
+        100
+      ]
     },
     {
       "parameters": {
         "operation": "makeCall",
-        "from": "={{ $env.TWILIO_PHONE_NUMBER }}",
+        "from": "={{ $env.TWILIO_FROM_NUMBER }}",
         "to": "={{ $json.data.phoneNumber }}",
         "twiml": "={{ '<Response><Say voice=\"Polly.Joanna\">' + $('Call Script (AI)').item.json.choices[0].message.content + '</Say></Response>' }}",
         "options": {}
@@ -190,10 +219,13 @@
       "name": "Twilio Call",
       "type": "n8n-nodes-base.twilio",
       "typeVersion": 1,
-      "position": [2220, 100],
+      "position": [
+        2220,
+        100
+      ],
       "credentials": {
         "twilioApi": {
-          "id": "twilio-creds",
+          "id": null,
           "name": "Twilio"
         }
       }
@@ -232,7 +264,10 @@
       "name": "Summarize Call (AI)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [2440, 100]
+      "position": [
+        2440,
+        100
+      ]
     },
     {
       "parameters": {
@@ -243,10 +278,13 @@
       "name": "Reply Call to Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1,
-      "position": [2660, 100],
+      "position": [
+        2660,
+        100
+      ],
       "credentials": {
         "telegramApi": {
-          "id": "telegram-creds",
+          "id": null,
           "name": "Telegram Bot"
         }
       }
@@ -285,7 +323,10 @@
       "name": "Normalize Reminder (AI)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [2000, 300]
+      "position": [
+        2000,
+        300
+      ]
     },
     {
       "parameters": {
@@ -300,10 +341,13 @@
       "name": "Create Reminder",
       "type": "n8n-nodes-base.googleCalendar",
       "typeVersion": 1,
-      "position": [2220, 300],
+      "position": [
+        2220,
+        300
+      ],
       "credentials": {
         "googleCalendarOAuth2Api": {
-          "id": "google-calendar-creds",
+          "id": null,
           "name": "Google Calendar"
         }
       }
@@ -317,10 +361,13 @@
       "name": "Reply Reminder to Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1,
-      "position": [2440, 300],
+      "position": [
+        2440,
+        300
+      ],
       "credentials": {
         "telegramApi": {
-          "id": "telegram-creds",
+          "id": null,
           "name": "Telegram Bot"
         }
       }
@@ -359,7 +406,10 @@
       "name": "Generate Email (AI)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [2000, 500]
+      "position": [
+        2000,
+        500
+      ]
     },
     {
       "parameters": {
@@ -373,10 +423,13 @@
       "name": "Send Email",
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2,
-      "position": [2220, 500],
+      "position": [
+        2220,
+        500
+      ],
       "credentials": {
         "smtp": {
-          "id": "smtp-creds",
+          "id": null,
           "name": "SMTP"
         }
       }
@@ -390,10 +443,13 @@
       "name": "Reply Email to Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1,
-      "position": [2440, 500],
+      "position": [
+        2440,
+        500
+      ],
       "credentials": {
         "telegramApi": {
-          "id": "telegram-creds",
+          "id": null,
           "name": "Telegram Bot"
         }
       }
@@ -432,7 +488,10 @@
       "name": "General Chat (AI)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [2000, 700]
+      "position": [
+        2000,
+        700
+      ]
     },
     {
       "parameters": {
@@ -443,10 +502,13 @@
       "name": "Reply Chat to Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1,
-      "position": [2220, 700],
+      "position": [
+        2220,
+        700
+      ],
       "credentials": {
         "telegramApi": {
-          "id": "telegram-creds",
+          "id": null,
           "name": "Telegram Bot"
         }
       }
@@ -662,9 +724,6 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "staticData": null,
   "tags": [],
-  "triggerCount": 1,
-  "updatedAt": "2025-12-11T00:00:00.000Z",
-  "versionId": "1"
+  "active": false
 }
